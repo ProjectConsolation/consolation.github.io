@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-qos: "QoS_Title", ui-sans-serif, system-ui;
+  --background-gunbarrel-grey: url('/consolation-4k-grey.png');
+  --background-gunbarrel-red: url('/consolation-4k-red.png');
+  --background-position-bond-corner: 35% 20%;
+}
+
+@layer base {
+  @font-face {
+    font-family: 'QoS_Title';
+    src: url('/fonts/NeutraDisp-Bold.otf') format('opentype');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+  }
+}
+
+/* Sets the click point to 12px in and 12px down */
+html, body {
+  cursor: url('/cursor.png') 32 12, auto;
+}
+
+/* --- Global Minimalist Scrollbar --- */
+
+/* 1. Chrome, Safari, Edge, and Opera */
+::-webkit-scrollbar {
+  width: 6px; /* Ultra thin for a cinematic feel */
+}
+
+::-webkit-scrollbar-track {
+  background: transparent; /* No background */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #7f1d1d; /* Deep dark red (Tailwind red-900) */
+  border-radius: 10px;
+  /* Optional: adds a tiny bit of breathing room from the screen edge */
+  border: 1px solid transparent; 
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b91c1c; /* Brighter red on hover (Tailwind red-700) */
+}
+
+/* 2. Firefox (Limited customization, but matches the vibe) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #7f1d1d transparent; /* thumb | track */
+}
